@@ -1,11 +1,10 @@
-import { Center, Spinner, Stack, Text } from '@chakra-ui/react';
+import { Seal } from './Seal';
 
 export const Loading = () => {
   return (
-    <Center w='100vw' h='100vh' zIndex={999} bgColor='white'>
-      <Stack direction={'row'} spacing={2}>
-        <Spinner /> <Text>Loading..</Text>
-      </Stack>
-    </Center>
+    <div role='status' className='grid min-h-svh place-items-center bg-paper'>
+      <Seal turning className='size-20 text-stamp/60' />
+      <span className='sr-only'>Loading</span>
+    </div>
   );
 };

@@ -1,5 +1,216 @@
-@import url("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,200;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Sacramento&display=swap");
-* {
-  font-family: "Montserrat", sans-serif;
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/noto-serif-display/wdth.css";
+@import "@fontsource-variable/noto-serif-display/wdth-italic.css";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource-variable/spline-sans-mono";
+@import "@fontsource/mrs-saint-delafield/latin-400.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Odyssey Outings — palette drawn from passport and visa stationery:
+ * security-paper green-grey, engraving ink, and the violet of an entry stamp.
+ */
+:root {
+  --paper: #eceee7;
+  --paper-raised: #f5f6f1;
+  --paper-deep: #dfe3da;
+  --ink: #14211d;
+  --ink-soft: #4f5c56;
+  --hairline: #c5cbc2;
+  --stamp: #5b4891;
+  --stamp-soft: #b4a6e3;
+  --night-raised: #1e2d28;
+
+  /* shadcn tokens */
+  --background: var(--paper);
+  --foreground: var(--ink);
+  --card: var(--paper-raised);
+  --card-foreground: var(--ink);
+  --popover: var(--paper-raised);
+  --popover-foreground: var(--ink);
+  --primary: var(--ink);
+  --primary-foreground: var(--paper);
+  --secondary: var(--paper-deep);
+  --secondary-foreground: var(--ink);
+  --muted: var(--paper-deep);
+  --muted-foreground: var(--ink-soft);
+  --accent: var(--paper-deep);
+  --accent-foreground: var(--ink);
+  --destructive: #9a2b32;
+  --border: var(--hairline);
+  --input: #b3bab0;
+  --ring: var(--stamp);
+  --radius: 0.375rem;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-paper-deep: var(--paper-deep);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-hairline: var(--hairline);
+  --color-stamp: var(--stamp);
+  --color-stamp-soft: var(--stamp-soft);
+  --color-night-raised: var(--night-raised);
+
+  --font-sans: "Hanken Grotesk Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Noto Serif Display Variable", "Times New Roman", serif;
+  --font-heading: var(--font-display);
+  --font-mono: "Spline Sans Mono Variable", ui-monospace, monospace;
+  --font-signature: "Mrs Saint Delafield", cursive;
+
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+
+  --animate-seal-turn: seal-turn 240s linear infinite;
+  --animate-rise: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+
+  @keyframes seal-turn {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
+    }
+  }
+}
+
+/* Type scale. The display face runs condensed and light; italics carry emphasis. */
+@utility type-display-xl {
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 1.6rem + 7.2vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: -0.03em;
+  font-weight: 300;
+  font-stretch: 72%;
+}
+
+@utility type-display-l {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 1.5rem + 4.2vw, 5.5rem);
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+  font-weight: 300;
+  font-stretch: 76%;
+}
+
+@utility type-display-m {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 1.35rem + 1.9vw, 3.1rem);
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  font-weight: 340;
+  font-stretch: 84%;
+}
+
+@utility type-display-s {
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 1.25rem + 0.6vw, 1.85rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+  font-stretch: 90%;
+}
+
+/* Section labels: a short rule and an italic serif, never shouting caps. */
+@utility type-label {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.125rem;
+  line-height: 1.2;
+  font-weight: 400;
+  font-stretch: 100%;
+}
+
+/* Data: local times, coordinates, step numbers. */
+@utility type-data {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+@utility type-lede {
+  font-size: clamp(1.075rem, 1rem + 0.3vw, 1.25rem);
+  line-height: 1.6;
+}
+
+@utility page-gutter {
+  margin-inline: auto;
+  width: 100%;
+  max-width: 84rem;
+  padding-inline: 1rem;
+
+  @variant sm {
+    padding-inline: 1.5rem;
+  }
+
+  @variant lg {
+    padding-inline: 2.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-size: 1rem;
+    line-height: 1.6;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: var(--stamp);
+    color: var(--paper);
+  }
+  a:focus-visible,
+  summary:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
 }

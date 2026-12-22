@@ -1,109 +1,131 @@
-import {
-  Box,
-  Container,
-  Accordion,
-  AccordionItem,
-  AccordionPanel,
-  AccordionButton,
-  AccordionIcon,
-  Text,
-  Flex,
-  Heading,
-  Stack,
-  Circle,
-  Grid,
-  GridItem,
-} from "@chakra-ui/react";
-import { FaPhone } from "react-icons/fa";
-import Banner from "../../components/Banner";
+import { Link } from 'react-router';
+import { PageIntro } from '@/components/PageIntro';
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
+import { Button } from '@/components/ui/button';
+import { STUDIO } from '@/data/studio';
 
-const faqs = [
+const FAQ_GROUPS = [
   {
-    question: "What services does your travel agency provide?",
-    answer:
-      "We offer a wide range of travel services, including vacation packages, flight bookings, hotel reservations, cruise bookings, and customized travel itineraries tailored to your preferences.",
+    title: 'Planning',
+    items: [
+      {
+        question: 'What do you arrange?',
+        answer:
+          'Everything from the first idea to the flight home: routes, hotels and villas, flights, private guides and drivers, restaurant bookings, and the visa and entry paperwork. If you’ve planned most of a trip yourself, you can book a one-hour consultation instead.',
+      },
+      {
+        question: 'Can every trip be tailored?',
+        answer:
+          'Every trip is. We don’t sell packages; the itineraries on our destination pages are first drafts to start a conversation, and each journey is written for the people taking it.',
+      },
+      {
+        question: 'How far ahead should I get in touch?',
+        answer:
+          'Three to six months is comfortable for most trips. Allow nine to twelve for safaris in migration season, Japan in cherry-blossom season, or anything over school holidays. We can often move faster: tell us your dates and we’ll be honest about what’s possible.',
+      },
+      {
+        question: 'Can I change my plans once they’re booked?',
+        answer:
+          'Yes. Your travel designer stays with your trip until you’re home, so any change before or during the journey goes through the person who planned it.',
+      },
+    ],
   },
   {
-    question: "How can I contact your travel agency?",
-    answer:
-      "You can reach us through our website's contact form, email us at support@odysseyoutings.com, or call our customer service hotline. We're here to assist you!",
+    title: 'Visas and documents',
+    items: [
+      {
+        question: 'Can you help with visa applications?',
+        answer:
+          'Yes; it’s how we started. We check the entry rules for every passport in your party, prepare and file the applications, book any embassy appointments and track them until they’re approved. The final decision always rests with the issuing country, but 99% of the applications we file are approved first time.',
+      },
+      {
+        question: 'Which documents will I need?',
+        answer:
+          'That depends on your passport and your route. Once we know both, we send a checklist of what we need from you and by when.',
+      },
+    ],
   },
   {
-    question: "Are your travel packages customizable?",
-    answer:
-      "Absolutely! We understand that every traveler has unique preferences. Our team can tailor any package to meet your specific needs, ensuring a personalized and memorable experience.",
+    title: 'Booking and payment',
+    items: [
+      {
+        question: 'How do I book?',
+        answer:
+          'Send us an enquiry or call the studio. A travel designer will arrange a first conversation and then send a written proposal. Nothing is booked until you approve it.',
+      },
+      {
+        question: 'How do you charge?',
+        answer:
+          'The first conversation is free. If you go ahead, we charge a planning fee that’s credited against your booking. Every proposal shows the full cost before you commit.',
+      },
+      {
+        question: 'Which payment methods do you accept?',
+        answer:
+          'Bank transfer and all major credit and debit cards. The payment schedule for your trip is set out in your proposal.',
+      },
+    ],
   },
   {
-    question: "How do I make a reservation?",
-    answer:
-      "You can make reservations through our website, contact our customer service team, or visit our office in person. Our booking process is designed to be convenient and user-friendly.",
-  },
-  {
-    question: "What payment methods do you accept?",
-    answer:
-      "We accept various payment methods, including credit cards, bank transfers, and other secure online payment options. Details will be provided during the booking process.",
-  },
-  {
-    question: "Can your agency help with visa applications and travel documentation?",
-    answer:
-      "Yes, we can provide guidance on visa requirements and assist with the application process. However, please note that obtaining a visa is ultimately the responsibility of the traveler.",
+    title: 'While you’re away',
+    items: [
+      {
+        question: 'How do I reach you while I’m travelling?',
+        answer:
+          'Your travel book includes a direct number for the whole trip, answered at any hour by someone who knows your itinerary.',
+      },
+    ],
   },
 ];
 
 export const Faqs = () => {
   return (
-    <Box>
-      <Banner title='Faqs' bgImage='/images/faq_banner.png' />
-      <Container maxW={"7xl"} my={[4, 8]}>
-        <Box w='full'>
-          <Grid templateColumns={["1fr", "repeat(3, 1fr)"]} gap={[4, 8]}>
-            <GridItem
-              as={Stack}
-              p={[6, 10]}
-              color={"white"}
-              bgColor={"#020202"}
-              spacing={[2, 4]}
-              w='100%'
-            >
-              <Heading fontWeight={"semibold"} size={["md", "lg"]}>
-                Still have Questions?
-              </Heading>
-              <Heading fontWeight={"semibold"} size={["md", "lg"]}>
-                Call Now!
-              </Heading>
-              <Flex align={"center"} gap={[2, 4]}>
-                <Circle bgColor={"black"} p={[2, 3]}>
-                  <FaPhone />
-                </Circle>
-                <Text fontSize={["sm", "lg"]} fontWeight={"light"}>
-                  +1 (157) 783-3900
-                </Text>
-              </Flex>
-            </GridItem>
-            <GridItem
-              as={Accordion}
-              border={"1px"}
-              borderColor={"gray.200"}
-              colSpan={2}
-              allowToggle
-            >
-              {faqs.map((faq, index) => (
-                <AccordionItem key={index} p={[1, 4]}>
-                  <AccordionButton _hover={{ bg: "none" }} as={Flex}>
-                    <Box as='span' flex='1' textAlign='left'>
-                      <Text fontSize={["small", "lg"]}>{faq.question}</Text>
-                    </Box>
-                    <AccordionIcon />
-                  </AccordionButton>
-                  <AccordionPanel pb={4}>
-                    <Box fontSize={["small", "md"]}>{faq.answer}</Box>
-                  </AccordionPanel>
-                </AccordionItem>
-              ))}
-            </GridItem>
-          </Grid>
-        </Box>
-      </Container>
-    </Box>
+    <>
+      <title>FAQs · Odyssey Outings</title>
+      <PageIntro
+        label='FAQs'
+        title={
+          <>
+            Questions we’re <em>often asked</em>
+          </>
+        }
+      />
+
+      <div className='page-gutter grid gap-16 pb-28 lg:grid-cols-12 lg:pb-36'>
+        <div className='space-y-16 lg:col-span-8'>
+          {FAQ_GROUPS.map(({ title, items }, index) => (
+            <section key={title} aria-labelledby={`faq-group-${index}`}>
+              <h2 id={`faq-group-${index}`} className='type-label text-ink-soft'>
+                {title}
+              </h2>
+              <Accordion type='multiple' className='mt-4 border-t border-ink'>
+                {items.map(({ question, answer }) => (
+                  <AccordionItem key={question} value={question} className='border-b border-hairline'>
+                    <AccordionTrigger className='items-center gap-6 rounded-none py-5 hover:no-underline hover:text-stamp **:data-[slot=accordion-trigger-icon]:size-5'>
+                      <span className='type-display-s'>{question}</span>
+                    </AccordionTrigger>
+                    <AccordionContent className='max-w-2xl pb-6 text-base text-ink-soft'>{answer}</AccordionContent>
+                  </AccordionItem>
+                ))}
+              </Accordion>
+            </section>
+          ))}
+        </div>
+
+        <aside aria-labelledby='still-title' className='lg:col-span-4'>
+          <div className='rounded-lg bg-ink p-8 text-paper lg:sticky lg:top-28'>
+            <h2 id='still-title' className='type-display-m'>
+              Still have <em>a question?</em>
+            </h2>
+            <p className='mt-4 text-paper/75'>Call the studio or send us a note. Lines are open {STUDIO.hours}.</p>
+            <a href={STUDIO.phoneHref} className='mt-6 block font-display text-[1.75rem] [font-stretch:85%] hover:text-stamp-soft'>
+              {STUDIO.phone}
+            </a>
+            <Button asChild variant='paper' className='mt-8 w-full'>
+              <Link to='/enquire'>Send an enquiry</Link>
+            </Button>
+          </div>
+        </aside>
+      </div>
+    </>
   );
 };

@@ -1,30 +1,55 @@
-# React + TypeScript + Vite
+# Odyssey Outings
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Marketing site for Odyssey Outings, a London travel studio that plans private journeys and handles the visa paperwork that goes with them.
 
-Currently, two official plugins are available:
+## Stack
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- React 19, React Router 7 (data router, lazy routes), TypeScript 6
+- Vite 8, Tailwind CSS 4
+- [shadcn/ui](https://ui.shadcn.com) components on Radix, in `src/components/ui` (add more with `npx shadcn@latest add <name>`)
+- react-hook-form for the enquiry form
+- Self-hosted fonts via Fontsource: Noto Serif Display (display), Hanken Grotesk (body), Spline Sans Mono (times and data), Mrs Saint Delafield (signature)
 
-## Expanding the ESLint configuration
+## Scripts
 
-If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
-
-- Configure the top-level `parserOptions` property like this:
-
-```js
-export default {
-  // other rules...
-  parserOptions: {
-    ecmaVersion: 'latest',
-    sourceType: 'module',
-    project: ['./tsconfig.json', './tsconfig.node.json'],
-    tsconfigRootDir: __dirname,
-  },
-}
+```sh
+npm install
+npm run dev      # local dev server
+npm run build    # type-check and production build
+npm run lint
+npm run preview  # serve the production build
 ```
 
-- Replace `plugin:@typescript-eslint/recommended` to `plugin:@typescript-eslint/recommended-type-checked` or `plugin:@typescript-eslint/strict-type-checked`
-- Optionally add `plugin:@typescript-eslint/stylistic-type-checked`
-- Install [eslint-plugin-react](https://github.com/jsx-eslint/eslint-plugin-react) and add `plugin:react/recommended` & `plugin:react/jsx-runtime` to the `extends` list
+## Pages
+
+| Route | Page |
+| --- | --- |
+| `/` | Home |
+| `/destinations` | All destinations, filterable with `?kind=city`, `coast` or `wild` |
+| `/destinations/:slug` | Destination detail: film, facts, sample itinerary, stays |
+| `/services` | Services, visa concierge and process |
+| `/about-us` | Story and the CEO's letter |
+| `/faqs` | FAQs |
+| `/enquire` | Enquiry form; `?destination=<slug>` pre-selects a destination |
+
+## Where things live
+
+- `src/index.css`: colour tokens, type scale (`type-display-*`, `type-label`, `type-data`, `type-lede`) and the `page-gutter` container
+- `src/data/destinations.ts`: destination copy, itineraries, time zones and media paths
+- `src/data/studio.ts`: phone, email, address, navigation and social links
+- `src/components/Seal.tsx`: the generated guilloché seal used across the site
+- `src/components/DestinationCard.tsx`: card with the hover video preview
+
+## Before launch
+
+- **Placeholders:** the CEO's name, portrait and letter (`FounderLetter.tsx`), the phone number (an Ofcom drama number), the address and the social links (`src/data/studio.ts`) are all placeholders.
+- **Enquiries go nowhere yet:** the form shows a confirmation but doesn't send anything. Connect it to a backend or CRM where the `TODO` is in `src/pages/Enquire/index.tsx`.
+- **Check the facts:** have someone check the entry and visa notes on each destination against current rules.
+
+## Media
+
+Destination clips and posters in `public/media/destinations` are from [Mixkit](https://mixkit.co) under the Mixkit Stock Video Free License (free for commercial use, no attribution required). They are Mixkit's 720p encodes. Re-encoding them to six-second clips would cut the ~35 MB total by roughly 80%:
+
+```sh
+ffmpeg -i in.mp4 -t 6 -an -vf "scale=960:-2" -c:v libx264 -crf 26 -preset slow -movflags +faststart out.mp4
+```
